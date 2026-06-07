@@ -1,0 +1,501 @@
+<div id="sp-root">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAFAF7;--card:#FFFFFF;--field:#F3F4F1;--sage:#4A6B5D;--lime:#B1EC6F;
+  --ink:#1A1F1C;--border:#E4E6E1;--shadow:0 4px 24px rgba(0,0,0,0.08);
+  --radius:16px;--radius-sm:10px;
+}
+#sp-root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);min-height:100vh;color:var(--ink);line-height:1.5}
+
+/* NAV */
+#sp-nav{background:var(--card);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.05)}
+#sp-nav .brand{font-size:1.4rem;font-weight:800;color:var(--sage);letter-spacing:-0.5px}
+#sp-nav .brand span{color:var(--lime);background:var(--sage);border-radius:6px;padding:0 6px}
+#sp-currency{padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--field);font-size:1rem;color:var(--ink);cursor:pointer;font-weight:500}
+
+/* MAIN */
+#sp-main{max-width:1200px;margin:0 auto;padding:28px 20px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:768px){#sp-main{grid-template-columns:1fr;padding:16px 12px}}
+
+/* METRIC CARDS */
+#sp-metrics{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:768px){#sp-metrics{grid-template-columns:1fr}}
+.metric{background:var(--card);border-radius:var(--radius);padding:22px 20px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.metric-label{font-size:0.78rem;font-weight:600;color:#7a8c84;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px}
+.metric-value{font-size:1.9rem;font-weight:800;color:var(--sage);letter-spacing:-1px}
+.metric-sub{font-size:0.82rem;color:#9aa89f;margin-top:4px;font-weight:500}
+
+/* PANELS */
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
+.panel-head{padding:20px 22px 16px;border-bottom:1px solid var(--border)}
+.panel-head h2{font-size:1.05rem;font-weight:700;color:var(--sage)}
+.panel-body{padding:20px 22px}
+
+/* FORM */
+.sp-form{display:flex;flex-direction:column;gap:14px}
+.sp-form label{font-size:0.82rem;font-weight:600;color:#5a6e64;display:block;margin-bottom:5px}
+.sp-form input,.sp-form select{width:100%;padding:13px 15px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--field);font-size:1rem;color:var(--ink);outline:none;transition:border .2s}
+.sp-form input:focus,.sp-form select:focus{border-color:var(--sage)}
+.sp-btn{width:100%;padding:15px;background:var(--lime);border:none;border-radius:var(--radius-sm);font-size:1.05rem;font-weight:800;color:var(--sage);cursor:pointer;transition:opacity .2s,transform .1s;letter-spacing:0.2px}
+.sp-btn:hover{opacity:.88}
+.sp-btn:active{transform:scale(.98)}
+
+/* PROVIDER CHIPS */
+.chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:700;border:1.5px solid;white-space:nowrap}
+.chip-klarna{background:#E2F1F0;color:#3B82F6;border-color:#3B82F6}
+.chip-afterpay{background:#E6F7F0;color:#10B981;border-color:#10B981}
+.chip-affirm{background:#EDF2F0;color:#4A6B5D;border-color:#4A6B5D}
+.chip-paypal{background:#F1F5E9;color:#84CC16;border-color:#84CC16}
+
+/* PLANS LIST */
+#sp-plans-list{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto}
+.plan-row{display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--field);border-radius:var(--radius-sm);border:1px solid var(--border)}
+.plan-info{flex:1;min-width:0}
+.plan-name{font-weight:700;font-size:0.92rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-detail{font-size:0.76rem;color:#8a9e94;margin-top:2px}
+.plan-amount{font-weight:800;font-size:1rem;color:var(--sage);white-space:nowrap}
+.del-btn{padding:7px 12px;background:#fff0f0;border:1.5px solid #f87171;border-radius:8px;color:#ef4444;font-size:0.75rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}
+.del-btn:hover{background:#fee2e2}
+.empty-state{text-align:center;padding:32px 20px;color:#aab8b0;font-size:0.9rem}
+
+/* CALENDAR */
+#sp-cal-panel{grid-column:1/-1}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cal-nav h3{font-size:1.05rem;font-weight:700;color:var(--sage)}
+.cal-arrow{background:var(--field);border:1.5px solid var(--border);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;color:var(--ink);transition:background .15s}
+.cal-arrow:hover{background:var(--border)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-dow{text-align:center;font-size:0.72rem;font-weight:700;color:#8a9e94;padding:6px 0;text-transform:uppercase}
+.cal-day{min-height:72px;background:var(--field);border-radius:10px;padding:7px 8px;cursor:default;border:1.5px solid transparent;transition:border .15s,background .15s;position:relative;overflow:hidden}
+.cal-day.has-items{cursor:pointer;border-color:var(--border)}
+.cal-day.has-items:hover{background:#f0f5f2;border-color:var(--sage)}
+.cal-day.today{border-color:var(--lime);background:#f7fef0}
+.cal-day.other-month .day-num{color:#cdd6d0}
+.day-num{font-size:0.8rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.day-chips{display:flex;flex-direction:column;gap:3px}
+.day-chip{font-size:0.66rem;font-weight:700;padding:2px 6px;border-radius:20px;border:1.5px solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* MODAL */
+#sp-modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:999;align-items:center;justify-content:center;padding:20px}
+#sp-modal-bg.open{display:flex}
+#sp-modal{background:var(--card);border-radius:var(--radius);max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.18);overflow:hidden;max-height:80vh;display:flex;flex-direction:column}
+#sp-modal-head{padding:20px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+#sp-modal-head h3{font-size:1rem;font-weight:700;color:var(--sage)}
+#sp-modal-close{background:var(--field);border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:1.1rem;color:var(--ink)}
+#sp-modal-body{padding:20px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.modal-item{padding:14px;background:var(--field);border-radius:var(--radius-sm);border:1px solid var(--border)}
+.modal-item-name{font-weight:700;font-size:0.95rem;margin-bottom:6px}
+.modal-item-row{display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:#6a7e74;margin-top:4px}
+.modal-item-row span:last-child{font-weight:700;color:var(--ink)}
+
+/* TOAST */
+#sp-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--sage);color:#fff;padding:12px 22px;border-radius:30px;font-weight:600;font-size:0.9rem;z-index:9999;transition:transform .3s;pointer-events:none}
+#sp-toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+
+<!-- NAV -->
+<div id="sp-nav">
+  <div class="brand">Stack<span>Pay</span></div>
+  <select id="sp-currency">
+    <option value="USD">🇺🇸 USD – US Dollar</option>
+    <option value="CAD">🇨🇦 CAD – Canadian Dollar</option>
+    <option value="GBP">🇬🇧 GBP – British Pound</option>
+    <option value="EUR">🇪🇺 EUR – Euro</option>
+    <option value="AUD">🇦🇺 AUD – Australian Dollar</option>
+    <option value="NZD">🇳🇿 NZD – New Zealand Dollar</option>
+  </select>
+</div>
+
+<!-- MAIN -->
+<div id="sp-main">
+
+  <!-- METRICS -->
+  <div id="sp-metrics">
+    <div class="metric">
+      <div class="metric-label">Total Active Plan Balance</div>
+      <div class="metric-value" id="m-balance">$0.00</div>
+      <div class="metric-sub" id="m-balance-sub">0 active plans</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Total Due This Month</div>
+      <div class="metric-value" id="m-month">$0.00</div>
+      <div class="metric-sub" id="m-month-sub">Across all providers</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Highest Payment Day</div>
+      <div class="metric-value" id="m-peak">—</div>
+      <div class="metric-sub" id="m-peak-sub">No payments yet</div>
+    </div>
+  </div>
+
+  <!-- ADD PLAN -->
+  <div class="panel">
+    <div class="panel-head"><h2>➕ Add New Plan</h2></div>
+    <div class="panel-body">
+      <div class="sp-form">
+        <div>
+          <label>Item / Plan Name</label>
+          <input type="text" id="f-name" placeholder="e.g. AirPods Pro">
+        </div>
+        <div>
+          <label>Purchase Amount</label>
+          <input type="number" id="f-amount" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div>
+          <label>Start Date</label>
+          <input type="date" id="f-date">
+        </div>
+        <div>
+          <label>BNPL Provider</label>
+          <select id="f-provider">
+            <option value="">— Select Provider —</option>
+            <option value="klarna">Klarna</option>
+            <option value="afterpay">Afterpay</option>
+            <option value="affirm">Affirm</option>
+            <option value="paypal">PayPal Pay Later</option>
+          </select>
+        </div>
+        <div>
+          <label>How Are You Paying?</label>
+          <select id="f-plan">
+            <option value="">— Select Provider First —</option>
+          </select>
+        </div>
+        <button class="sp-btn" onclick="addPlan()">Calculate & Add Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVE PLANS -->
+  <div class="panel">
+    <div class="panel-head"><h2>📋 Active Plans Ledger</h2></div>
+    <div class="panel-body">
+      <div id="sp-plans-list"><div class="empty-state">No plans added yet.<br>Add your first BNPL plan →</div></div>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="panel" id="sp-cal-panel">
+    <div class="panel-body">
+      <div class="cal-nav">
+        <button class="cal-arrow" onclick="changeMonth(-1)">‹</button>
+        <h3 id="cal-title">June 2026</h3>
+        <button class="cal-arrow" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div id="sp-modal-bg" onclick="closeModal(event)">
+  <div id="sp-modal">
+    <div id="sp-modal-head">
+      <h3 id="sp-modal-title">Payments Due</h3>
+      <button id="sp-modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="sp-modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="sp-toast"></div>
+
+<script>
+const PLAN_OPTIONS = {
+  klarna:   ["Pay in 4","Pay in 30 Days","Financing"],
+  afterpay: ["Pay in 4","Monthly Pay"],
+  affirm:   ["Pay in 4","Monthly Installments"],
+  paypal:   ["Pay in 4","Pay Monthly"]
+};
+
+const PROVIDER_LABELS = {
+  klarna:"Klarna", afterpay:"Afterpay", affirm:"Affirm", paypal:"PayPal Pay Later"
+};
+
+let state = {plans:[], currency:"USD", calYear:2026, calMonth:5}; // month 0-indexed
+
+function loadState(){
+  try{
+    const s = localStorage.getItem("stackpay_v2");
+    if(s){
+      const p = JSON.parse(s);
+      state = {...state, ...p};
+    }
+  }catch(e){}
+  // sync currency selector
+  document.getElementById("sp-currency").value = state.currency;
+}
+
+function saveState(){
+  try{ localStorage.setItem("stackpay_v2", JSON.stringify(state)); }catch(e){}
+}
+
+function fmtCurrency(n){
+  const locales = {USD:"en-US",CAD:"en-CA",GBP:"en-GB",EUR:"de-DE",AUD:"en-AU",NZD:"en-NZ"};
+  return new Intl.NumberFormat(locales[state.currency]||"en-US",{style:"currency",currency:state.currency}).format(n);
+}
+
+// Provider change → update plan dropdown
+document.getElementById("f-provider").addEventListener("change",function(){
+  const v = this.value;
+  const sel = document.getElementById("f-plan");
+  sel.innerHTML = "";
+  if(!v){ sel.innerHTML='<option value="">— Select Provider First —</option>'; return; }
+  (PLAN_OPTIONS[v]||[]).forEach(o=>{
+    const opt = document.createElement("option");
+    opt.value = o; opt.textContent = o;
+    sel.appendChild(opt);
+  });
+});
+
+document.getElementById("sp-currency").addEventListener("change",function(){
+  state.currency = this.value;
+  saveState(); render();
+});
+
+// Set default date to today
+document.getElementById("f-date").value = new Date().toISOString().split("T")[0];
+
+function calcInstallments(amount, planType, startDateStr){
+  const start = new Date(startDateStr + "T12:00:00");
+  const installments = [];
+  const p4 = amt => {
+    const pay = amt/4;
+    for(let i=0;i<4;i++){
+      const d = new Date(start);
+      d.setDate(d.getDate() + i*14);
+      installments.push({date: d.toISOString().split("T")[0], amount: Math.round(pay*100)/100});
+    }
+  };
+  if(planType === "Pay in 4"){ p4(amount); return installments; }
+  if(planType === "Pay in 30 Days"){
+    const d = new Date(start); d.setDate(d.getDate()+30);
+    installments.push({date: d.toISOString().split("T")[0], amount});
+    return installments;
+  }
+  if(planType === "Financing" || planType === "Monthly Installments" || planType === "Monthly Pay" || planType === "Pay Monthly"){
+    const months = planType === "Financing" ? 6 : 3;
+    const pay = Math.round((amount/months)*100)/100;
+    for(let i=0;i<months;i++){
+      const d = new Date(start);
+      d.setMonth(d.getMonth()+i+1);
+      installments.push({date: d.toISOString().split("T")[0], amount: pay});
+    }
+    return installments;
+  }
+  p4(amount); return installments;
+}
+
+function addPlan(){
+  const name = document.getElementById("f-name").value.trim();
+  const amount = parseFloat(document.getElementById("f-amount").value);
+  const date = document.getElementById("f-date").value;
+  const provider = document.getElementById("f-provider").value;
+  const plan = document.getElementById("f-plan").value;
+  if(!name||!amount||isNaN(amount)||!date||!provider||!plan){ showToast("⚠️ Please fill in all fields"); return; }
+  const id = "sp_"+Date.now();
+  const installments = calcInstallments(amount, plan, date);
+  state.plans.push({id, name, amount, date, provider, plan, installments});
+  saveState(); render();
+  // reset
+  document.getElementById("f-name").value="";
+  document.getElementById("f-amount").value="";
+  document.getElementById("f-provider").value="";
+  document.getElementById("f-plan").innerHTML='<option value="">— Select Provider First —</option>';
+  document.getElementById("f-date").value = new Date().toISOString().split("T")[0];
+  showToast("✅ Plan added!");
+}
+
+function deletePlan(id){
+  state.plans = state.plans.filter(p=>p.id!==id);
+  saveState(); render();
+  showToast("🗑️ Plan removed");
+}
+
+function render(){
+  renderMetrics();
+  renderPlans();
+  renderCalendar();
+}
+
+function renderMetrics(){
+  const totalBalance = state.plans.reduce((s,p)=>s+p.amount,0);
+  document.getElementById("m-balance").textContent = fmtCurrency(totalBalance);
+  document.getElementById("m-balance-sub").textContent = `${state.plans.length} active plan${state.plans.length!==1?"s":""}`;
+
+  // This month
+  const now = new Date();
+  const yr = state.calYear, mo = state.calMonth;
+  let monthTotal = 0;
+  state.plans.forEach(p=>{
+    p.installments.forEach(inst=>{
+      const d = new Date(inst.date+"T12:00:00");
+      if(d.getFullYear()===yr && d.getMonth()===mo) monthTotal+=inst.amount;
+    });
+  });
+  document.getElementById("m-month").textContent = fmtCurrency(monthTotal);
+
+  // Peak day
+  const dayMap = {};
+  state.plans.forEach(p=>{
+    p.installments.forEach(inst=>{
+      dayMap[inst.date] = (dayMap[inst.date]||0)+inst.amount;
+    });
+  });
+  const entries = Object.entries(dayMap);
+  if(entries.length===0){
+    document.getElementById("m-peak").textContent="—";
+    document.getElementById("m-peak-sub").textContent="No payments yet";
+  } else {
+    const peak = entries.reduce((a,b)=>b[1]>a[1]?b:a);
+    const d = new Date(peak[0]+"T12:00:00");
+    const label = d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+    document.getElementById("m-peak").textContent = fmtCurrency(peak[1]);
+    document.getElementById("m-peak-sub").textContent = `📅 ${label}`;
+  }
+}
+
+function chipClass(provider){
+  return {klarna:"chip-klarna",afterpay:"chip-afterpay",affirm:"chip-affirm",paypal:"chip-paypal"}[provider]||"";
+}
+
+function renderPlans(){
+  const el = document.getElementById("sp-plans-list");
+  if(state.plans.length===0){ el.innerHTML='<div class="empty-state">No plans added yet.<br>Add your first BNPL plan →</div>'; return; }
+  el.innerHTML = state.plans.map(p=>`
+    <div class="plan-row">
+      <div class="plan-info">
+        <div class="plan-name">${escHtml(p.name)}</div>
+        <div class="plan-detail"><span class="chip ${chipClass(p.provider)}">${PROVIDER_LABELS[p.provider]}</span> · ${escHtml(p.plan)} · ${p.installments.length} payment${p.installments.length!==1?"s":""}</div>
+      </div>
+      <div class="plan-amount">${fmtCurrency(p.amount)}</div>
+      <button class="del-btn" onclick="deletePlan('${p.id}')">Delete</button>
+    </div>
+  `).join("");
+}
+
+function renderCalendar(){
+  const yr = state.calYear, mo = state.calMonth;
+  document.getElementById("cal-title").textContent = new Date(yr,mo,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
+
+  // Build day→payments map
+  const dayMap = {};
+  state.plans.forEach(p=>{
+    p.installments.forEach(inst=>{
+      if(!dayMap[inst.date]) dayMap[inst.date]=[];
+      dayMap[inst.date].push({...inst, name:p.name, provider:p.provider, plan:p.plan});
+    });
+  });
+
+  const grid = document.getElementById("cal-grid");
+  const dows = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  let html = dows.map(d=>`<div class="cal-dow">${d}</div>`).join("");
+
+  const firstDay = new Date(yr,mo,1).getDay();
+  const daysInMonth = new Date(yr,mo+1,0).getDate();
+  const today = new Date();
+  const todayStr = today.toISOString().split("T")[0];
+
+  // Prev month padding
+  const prevDays = new Date(yr,mo,0).getDate();
+  for(let i=firstDay-1;i>=0;i--){
+    const d = prevDays-i;
+    const mo2 = mo===0?11:mo-1;
+    const yr2 = mo===0?yr-1:yr;
+    const dateStr = `${yr2}-${String(mo2+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const items = dayMap[dateStr]||[];
+    html += dayCell(d, dateStr, items, true, false);
+  }
+  // This month
+  for(let d=1;d<=daysInMonth;d++){
+    const dateStr = `${yr}-${String(mo+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const items = dayMap[dateStr]||[];
+    html += dayCell(d, dateStr, items, false, dateStr===todayStr);
+  }
+  // Next month padding
+  const total = firstDay + daysInMonth;
+  const remaining = total%7===0?0:7-total%7;
+  for(let d=1;d<=remaining;d++){
+    const mo2 = mo===11?0:mo+1;
+    const yr2 = mo===11?yr+1:yr;
+    const dateStr = `${yr2}-${String(mo2+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    html += dayCell(d, dateStr, [], true, false);
+  }
+
+  grid.innerHTML = html;
+}
+
+function dayCell(d, dateStr, items, otherMonth, isToday){
+  let cls = "cal-day";
+  if(otherMonth) cls+=" other-month";
+  if(isToday) cls+=" today";
+  if(items.length>0) cls+=" has-items";
+  const clickAttr = items.length>0 ? `onclick="openModal('${dateStr}')"` : "";
+  const chips = items.slice(0,3).map(item=>`<div class="day-chip ${chipClass(item.provider)}">${fmtCurrency(item.amount)}</div>`).join("");
+  const more = items.length>3?`<div style="font-size:0.65rem;color:#8a9e94;margin-top:2px">+${items.length-3} more</div>`:"";
+  return `<div class="${cls}" ${clickAttr}><div class="day-num">${d}</div><div class="day-chips">${chips}${more}</div></div>`;
+}
+
+// Build day map for modal
+function getDayMap(){
+  const dayMap = {};
+  state.plans.forEach(p=>{
+    p.installments.forEach(inst=>{
+      if(!dayMap[inst.date]) dayMap[inst.date]=[];
+      dayMap[inst.date].push({...inst, name:p.name, provider:p.provider, plan:p.plan});
+    });
+  });
+  return dayMap;
+}
+
+function openModal(dateStr){
+  const dayMap = getDayMap();
+  const items = dayMap[dateStr]||[];
+  if(!items.length) return;
+  const d = new Date(dateStr+"T12:00:00");
+  const label = d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  document.getElementById("sp-modal-title").textContent = label;
+  const total = items.reduce((s,i)=>s+i.amount,0);
+  document.getElementById("sp-modal-body").innerHTML = items.map(item=>`
+    <div class="modal-item">
+      <div class="modal-item-name">${escHtml(item.name)}</div>
+      <div class="modal-item-row"><span>Provider</span><span><span class="chip ${chipClass(item.provider)}">${PROVIDER_LABELS[item.provider]}</span></span></div>
+      <div class="modal-item-row"><span>Payment Plan</span><span>${escHtml(item.plan)}</span></div>
+      <div class="modal-item-row"><span>Amount Due</span><span>${fmtCurrency(item.amount)}</span></div>
+    </div>
+  `).join("") + `<div style="text-align:right;font-weight:800;color:var(--sage);font-size:1rem;padding-top:4px">Total: ${fmtCurrency(total)}</div>`;
+  document.getElementById("sp-modal-bg").classList.add("open");
+}
+
+function closeModal(e){
+  if(!e || e.target===document.getElementById("sp-modal-bg") || e.currentTarget===document.getElementById("sp-modal-close"))
+    document.getElementById("sp-modal-bg").classList.remove("open");
+}
+
+function changeMonth(dir){
+  state.calMonth += dir;
+  if(state.calMonth>11){ state.calMonth=0; state.calYear++; }
+  if(state.calMonth<0){ state.calMonth=11; state.calYear--; }
+  saveState(); render();
+}
+
+function showToast(msg){
+  const t = document.getElementById("sp-toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+function escHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+// Init
+loadState();
+// Set cal to current month
+const now2 = new Date();
+if(!localStorage.getItem("stackpay_v2")){ state.calYear=now2.getFullYear(); state.calMonth=now2.getMonth(); }
+render();
+</script>
+</div>
